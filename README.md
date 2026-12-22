@@ -56,7 +56,61 @@
 ### Step 11:
   Stop
 # Program:
+#include <stdio.h>
+
+int main() {
+    double m1, m2, m3;
+    const double EPS = 1e-6; // Tolerance for floating-point boundary comparisons
+
+    printf("Enter marks for three subjects (0 - 100): ");
+    if (scanf("%lf %lf %lf", &m1, &m2, &m3) != 3) {
+        printf("Invalid input.\n");
+        return 1;
+    }
+
+    // Validate range with a small tolerance for rounding
+    if (m1 < -EPS || m1 > 100.0 + EPS ||
+        m2 < -EPS || m2 > 100.0 + EPS ||
+        m3 < -EPS || m3 > 100.0 + EPS) {
+        printf("Marks must be between 0 and 100.\n");
+        return 1;
+    }
+
+    double average = (m1 + m2 + m3) / 3.0;
+    char grade;
+
+    // Nested if-else with epsilon-safe boundary checks
+    if (average >= 90.0 - EPS) {
+        grade = 'A';
+    } else {
+        if (average >= 80.0 - EPS) {
+            grade = 'B';
+        } else {
+            if (average >= 70.0 - EPS) {
+                grade = 'C';
+            } else {
+                if (average >= 60.0 - EPS) {
+                    grade = 'D';
+                } else {
+                    if (average >= 50.0 - EPS) {
+                        grade = 'E';
+                    } else {
+                        grade = 'F';
+                    }
+                }
+            }
+        }
+    }
+
+    printf("Average: %.2f\n", average);
+    printf("Grade: %c\n", grade);
+
+    return 0;
+}
 # Output:
+Enter marks for three subjects (0 - 100): 89.9999994 90 90
+Average: 90.00
+Grade: A
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -88,7 +142,30 @@ Thus, the program was implemented and executed successfully, and the required ou
   Stop
 
 # Program:
+#include <stdio.h>
+
+int main() {
+    int number = 15;
+
+    printf("Multiplication Table of %d\n", number);
+    for (int i = 1; i <= 10; i++) {
+        printf("%d x %d = %d\n", number, i, number * i);
+    }
+
+    return 0;
+}
 # Output:
+Multiplication Table of 15
+15 x 1 = 15
+15 x 2 = 30
+15 x 3 = 45
+15 x 4 = 60
+15 x 5 = 75
+15 x 6 = 90
+15 x 7 = 105
+15 x 8 = 120
+15 x 9 = 135
+15 x 10 = 150
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -131,7 +208,48 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 7:   
   Stop
 # Program:
+#include <stdio.h>
+
+int main() {
+    int n;
+    int is_prime = 1; // Assume prime until a divisor is found
+
+    printf("Enter an integer: ");
+    if (scanf("%d", &n) != 1) {
+        printf("Invalid input.\n");
+        return 1;
+    }
+
+    if (n <= 1) {
+        is_prime = 0; // 0, 1, and negative numbers are not prime
+    } else {
+        int divisor = 2;
+        while (divisor * divisor <= n) {
+            if (n % divisor == 0) {
+                is_prime = 0;
+                break;
+            }
+            divisor++;
+        }
+    }
+
+    if (is_prime) {
+        printf("%d is a prime number.\n", n);
+    } else {
+        printf("%d is not a prime number.\n", n);
+    }
+
+    return 0;
+}
 # Output:
+Enter an integer: 29
+29 is a prime number.
+
+Enter an integer: 15
+15 is not a prime number.
+
+Enter an integer: 1
+1 is not a prime number.
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -179,7 +297,32 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 8:   
   Stop
 # Program:
+#include <stdio.h>
+
+int main() {
+    int n;
+
+    printf("Enter n: ");
+    if (scanf("%d", &n) != 1 || n <= 0) {
+        printf("Please enter a positive integer.\n");
+        return 1;
+    }
+
+    for (int row = 1; row <= n; row++) {
+        for (int col = 1; col <= row; col++) {
+            printf("%d ", col);
+        }
+        printf("\n");
+    }
+
+    return 0;
+}
 # Output:
+1
+1 2
+1 2 3
+1 2 3 4
+1 2 3 4 5
 # Result: 
   Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -232,6 +375,39 @@ Thus, the program was implemented and executed successfully, and the required ou
   Decrease i by 1 and go back to Step 6.
 ### Step 8:
   Stop
+  # program
+  #include <stdio.h>
+
+int main() {
+    const int MAX = 7;
+
+    for (int row = 1; row <= MAX; row++) {
+        // Increasing sequence: row -> 7
+        for (int i = row; i <= MAX; i++) {
+            printf("%d ", i);
+        }
+
+        // Center zero
+        printf("0 ");
+
+        // Decreasing sequence: 7 -> row
+        for (int i = MAX; i >= row; i--) {
+            printf("%d ", i);
+        }
+
+        printf("\n");
+    }
+
+    return 0;
+} 
+ # output
+ 1 2 3 4 5 6 7 0 7 6 5 4 3 2 1
+2 3 4 5 6 7 0 7 6 5 4 3 2
+3 4 5 6 7 0 7 6 5 4 3
+4 5 6 7 0 7 6 5 4
+5 6 7 0 7 6 5
+6 7 0 7 6
+7 0 7
 # Result:
   Thus, the program was implemented and executed successfully, and the required output was obtained.
 
